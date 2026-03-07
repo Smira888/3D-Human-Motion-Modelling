@@ -1,0 +1,6 @@
+defaults:
+  - base
+
+project:
+  name: full_motionplex
+# All innovations enabled (inherits base defaults where all are true)

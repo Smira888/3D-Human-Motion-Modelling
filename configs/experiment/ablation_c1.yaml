@@ -1,0 +1,15 @@
+defaults:
+  - base
+
+innovations:
+  masb:
+    enabled: false
+  cspr:
+    enabled: false
+  pcval:
+    enabled: false
+  htp:
+    enabled: false
+
+project:
+  name: ablation_no_masb

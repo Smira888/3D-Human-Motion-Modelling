@@ -1,0 +1,9 @@
+defaults:
+  - base
+
+innovations:
+  cspr:
+    enabled: false
+
+project:
+  name: ablation_no_cspr

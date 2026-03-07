@@ -1,0 +1,60 @@
+defaults:
+  - _self_
+
+project:
+  name: motionplex
+  seed: 42
+
+data:
+  datasets: [amass, h36m, freeman]
+  eval_datasets: [3dpw]
+  F: 16            # frames per sequence
+  J: 24            # SMPL joints
+  C: 3             # channels (x,y,z)
+  mask_ratio: 0.40
+  batch_size: 64
+  num_workers: 4
+
+model:
+  H: 128           # hidden dimension
+  K_layers: 8      # X-Fusion blocks per branch
+  n_anchors: 800   # SPS anchors
+
+training:
+  lr: 2.0e-4
+  weight_decay: 1.0e-4
+  epochs: 120
+  lr_decay_per_epoch: 0.99
+  grad_clip: 1.0
+  amp: true        # automatic mixed precision
+  pcval_warmup_epoch: 10
+
+innovations:
+  masb:
+    enabled: true
+    Kr: 5
+    tau_init: 1.0
+  pcval:
+    enabled: true
+    lambda_v: 1.0
+    lambda_a: 0.5
+    lambda_b: 2.0
+  cspr:
+    enabled: true
+    gamma: 0.4
+    clip_model: openai/clip-vit-base-patch32
+    clip_motion_epochs: 50
+    clip_motion_lr: 1.0e-4
+  htp:
+    enabled: true
+    scales: [1, 2, 4]
+
+logging:
+  wandb_project: motionplex
+  log_interval: 50
+  save_interval: 10
+
+paths:
+  data_root: data/
+  checkpoint_dir: checkpoints/
+  output_dir: outputs/

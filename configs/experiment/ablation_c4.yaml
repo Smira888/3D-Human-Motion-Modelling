@@ -1,0 +1,9 @@
+defaults:
+  - base
+
+innovations:
+  htp:
+    enabled: false
+
+project:
+  name: ablation_no_htp
